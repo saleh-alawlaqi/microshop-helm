@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+data:
+  GATEWAY_PORT: "{{ .Values.gateway.port }}"
+  FRONTEND_DIR: "/frontend"
+  USER_SERVICE_PORT: "{{ .Values.services.userService.port }}"
+  PRODUCT_SERVICE_PORT: "{{ .Values.services.productService.port }}"
+  ORDER_SERVICE_PORT: "{{ .Values.services.orderService.port }}"
+  NOTIFICATION_SERVICE_PORT: "{{ .Values.services.notificationService.port }}"
+  POSTGRES_HOST: "{{ .Release.Name }}-postgres"
+  POSTGRES_PORT: "{{ .Values.postgres.port }}"
+  REDIS_HOST: "{{ .Release.Name }}-redis"
+  REDIS_PORT: "{{ .Values.redis.port }}"
+  REDIS_URL: "redis://{{ .Release.Name }}-redis:{{ .Values.redis.port }}"
+  DATABASE_URL: "postgresql://microshop:microshop_password@{{ .Release.Name }}-postgres:{{ .Values.postgres.port }}/postgres"
+  USER_SERVICE_URL: "http://{{ .Release.Name }}-user-service:{{ .Values.services.userService.port }}"
+  PRODUCT_SERVICE_URL: "http://{{ .Release.Name }}-product-service:{{ .Values.services.productService.port }}"
+  ORDER_SERVICE_URL: "http://{{ .Release.Name }}-order-service:{{ .Values.services.orderService.port }}"
+  NOTIFICATION_SERVICE_URL: "http://{{ .Release.Name }}-notification-service:{{ .Values.services.notificationService.port }}"

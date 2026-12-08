@@ -1,0 +1,58 @@
+global:
+  imagePullPolicy: IfNotPresent
+
+frontend:
+  enabled: true
+  replicas: 1
+  image:
+    repository: microshop-frontend
+    tag: latest
+  port: 80
+
+gateway:
+  enabled: true
+  replicas: 1
+  image:
+    repository: microshop-gateway
+    tag: latest
+  port: 8080
+
+services:
+  userService:
+    replicas: 1
+    image:
+      repository: microshop-user-service
+      tag: latest
+    port: 3001
+  productService:
+    replicas: 1
+    image:
+      repository: microshop-product-service
+      tag: latest
+    port: 3002
+  orderService:
+    replicas: 1
+    image:
+      repository: microshop-order-service
+      tag: latest
+    port: 3003
+  notificationService:
+    replicas: 1
+    image:
+      repository: microshop-notification-service
+      tag: latest
+    port: 3004
+
+postgres:
+  enabled: true
+  image:
+    repository: postgres
+    tag: "16-alpine"
+  port: 5432
+
+redis:
+  enabled: true
+  image:
+    repository: redis
+    tag: "7-alpine"
+  port: 6379

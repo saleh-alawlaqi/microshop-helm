@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Microshop</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Microshop</div>
+    <nav id="nav" hidden>
+      <button class="tab active" data-view="shop">Shop</button>
+      <button class="tab" data-view="orders">My orders</button>
+      <button class="tab" data-view="notifications">Notifications <span id="unread" class="badge" hidden>0</span></button>
+      <button class="tab" data-view="admin" id="adminTab" hidden>Admin</button>
+    </nav>
+    <div class="who">
+      <span id="whoami"></span>
+      <button id="logoutBtn" class="ghost" hidden>Log out</button>
+    </div>
+  </header>
+
+  <div id="status" class="status" title="System health from /api/health"></div>
+
+  <main>
+    <!-- Auth -->
+    <section id="authView" class="card narrow">
+      <div class="seg">
+        <button id="showLogin" class="segbtn on">Log in</button>
+        <button id="showRegister" class="segbtn">Create account</button>
+      </div>
+      <form id="authForm" autocomplete="on">
+        <label id="nameRow" hidden>Name <input name="name" autocomplete="name" /></label>
+        <label>Email <input name="email" type="email" required autocomplete="email" /></label>
+        <label>Password <input name="password" type="password" required minlength="6" autocomplete="current-password" /></label>
+        <button type="submit" id="authSubmit">Log in</button>
+        <p class="hint">Admin demo account: <code>admin@shop.local</code> / <code>admin123</code></p>
+      </form>
+    </section>
+
+    <!-- Shop -->
+    <section id="shopView" class="view" hidden>
+      <div class="shop-layout">
+        <div>
+          <h2>Products <small id="cacheInfo" class="muted"></small></h2>
+          <div id="products" class="grid"></div>
+        </div>
+        <aside class="card cart">
+          <h3>Cart</h3>
+          <ul id="cartItems" class="list"></ul>
+          <div class="total">Total <strong id="cartTotal">$0.00</strong></div>
+          <button id="checkoutBtn" disabled>Place order</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Orders -->
+    <section id="ordersView" class="view" hidden>
+      <h2>My orders</h2>
+      <div id="orders"></div>
+    </section>
+
+    <!-- Notifications -->
+    <section id="notificationsView" class="view" hidden>
+      <h2>Notifications <button id="readAllBtn" class="ghost small">Mark all read</button></h2>
+      <ul id="notifications" class="list"></ul>
+    </section>
+
+    <!-- Admin -->
+    <section id="adminView" class="view" hidden>
+      <h2>Add product</h2>
+      <form id="productForm" class="card inline-form">
+        <input name="name" placeholder="Name" required />
+        <input name="description" placeholder="Description" />
+        <input name="price" type="number" step="0.01" min="0" placeholder="Price ($)" required />
+        <input name="stock" type="number" min="0" step="1" placeholder="Stock" required />
+        <button type="submit">Add</button>
+      </form>
+      <h2>Users</h2>
+      <ul id="users" class="list"></ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
